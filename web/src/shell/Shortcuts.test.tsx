@@ -52,7 +52,7 @@ describe("Shortcuts sheet", () => {
     expect(sheetRows(dlg, "Domains")).toEqual(expect.arrayContaining([...expected(DOMAINS_KEYS), ...expected(DOMAIN_DETAIL_KEYS), ...expected(ADD_DOMAIN_KEYS)]));
     expect(sheetRows(dlg, "People")).toEqual(expect.arrayContaining(expected(PEOPLE_KEYS)));
     expect(sheetRows(dlg, "Analytics")).toEqual(expect.arrayContaining([...expected(ANALYTICS_KEYS), ...expected(CHART_KEYS)]));
-    expect(sheetRows(dlg, "Analytics")).toEqual(expect.arrayContaining(["← = Previous bar of the focused chart", "Home = First bar", "Esc = Hide the bar details"]));
+    expect(sheetRows(dlg, "Analytics")).toEqual(expect.arrayContaining(["← = Previous point of the focused chart", "Home = First point", "Esc = Hide the point details"]));
   });
 
   it("matches what the screens really do: N adds a domain, A approves, no setup step or domain switch on S", async () => {

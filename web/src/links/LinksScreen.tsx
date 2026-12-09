@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { api, ApiError, type BulkOp, type Link, type LinkStats, type Page } from "../api";
+import { LinkFigures } from "./Figures";
 import { errorText, plural } from "../copy";
 import { isTypingTarget, useHotkeys, type Bindings } from "../keys";
 import { hasUnsaved, UNSAVED } from "../unsaved";
@@ -469,6 +470,8 @@ export function LinksScreen() {
       <ScreenHeader
         title="Links"
         count={unfiltered ? plural(total, "link") : `${items.length} shown`}
+        text="Every short link on your domains, with its clicks over the last 7 days."
+        figures={<LinkFigures domainId={currentDomainId} />}
         action={canCreate && <PrimaryButton label="New link" shortcut="N" onClick={() => app.open({ kind: "newLink" })} />}
       >
         <div className="chips" role="group" aria-label="Filter links">

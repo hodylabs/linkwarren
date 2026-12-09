@@ -120,7 +120,7 @@ export function referrerRows(r: AnalyticsReport): Row[] {
 export type FilterCtl = { on: DimFilter[]; pick: (f: DimFilter) => void };
 const same = (a: DimFilter, b: DimFilter) => a.dim === b.dim && a.value === b.value;
 
-/** One list of bars: label, count, share and a thin bar (an SVG rect, so a width needs no style attribute under the CSP). */
+/** One list of rows: label, count and share (plain rows, no bars: Hody 2026-12-09). */
 /** `of`: the denominator of the share (Top links passes the report total: it shows only the top six). */
 /** With `ctl`, a row with a filter is a toggle button named "Filter by <dimension>: <row>" (S13). */
 function Bars({ rows, mono, empty, of, ctl }: { rows: Row[]; mono?: boolean; empty: string; of?: number; ctl?: FilterCtl }) {
@@ -150,9 +150,6 @@ function Bars({ rows, mono, empty, of, ctl }: { rows: Row[]; mono?: boolean; emp
           <span className="hb-n">
             <span className="hb-v">{fmt(r.value)}</span>
             <small>{Math.round((100 * r.value) / total)}%</small>
-          </span>
-          <span className="bt" aria-hidden="true">
-            <svg viewBox="0 0 100 3" preserveAspectRatio="none"><rect className="bg" width="100" height="3" rx="1.5" /><rect className="fg" width={(r.value / max) * 100} height="3" rx="1.5" /></svg>
           </span>
         </li>
       ))}

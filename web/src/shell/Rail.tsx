@@ -67,13 +67,14 @@ export function initials(name: string | null, email: string): string {
   return (words.length ? words.slice(0, 2).map((w) => w[0]).join("") : email.slice(0, 2)).toUpperCase();
 }
 
-function Item({ screen, current }: { screen: Screen; current: Screen }) {
+function Item({ screen, current, count }: { screen: Screen; current: Screen; count?: number }) {
   return (
     <NavLink to={`/${screen}`} aria-current={screen === current ? "page" : undefined} title={SCREEN_TITLES[screen]}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         {ICONS[screen]}
       </svg>
       <span className="lbl">{SCREEN_TITLES[screen]}</span>
+      {!!count && <span className="n">{count}</span>}
       <span className="k" aria-hidden="true">
         {KEYS[screen]}
       </span>
@@ -88,7 +89,7 @@ const THEMES: { value: Theme; label: string }[] = [
 ];
 
 /** The avatar's menu: who is signed in, the theme, account security and sign out. A small sheet, so Esc and Tab work as everywhere. */
-function UserMenu({ onClose }: { onClose(): void }) {
+function UserMenu({ onClose, side }: { onClose(): void; side: boolean }) {
   const { me, open } = useApp();
   const [theme, setTheme] = useTheme();
   const appMode = me.authMode === "app";
@@ -109,7 +110,7 @@ function UserMenu({ onClose }: { onClose(): void }) {
     location.assign(withBase("/"));
   };
   return (
-    <Sheet label="Account menu" onClose={onClose} cls="usermenu" scrimCls="menu-scrim">
+    <Sheet label="Account menu" onClose={onClose} cls="usermenu" scrimCls={side ? "menu-scrim side" : "menu-scrim"}>
       <div className="me">
         <span className="avatar" aria-hidden="true">{initials(me.name, me.email)}</span>
         <div>
@@ -138,45 +139,77 @@ function UserMenu({ onClose }: { onClose(): void }) {
   );
 }
 
-/** The top bar: brand, rail collapse (the menu drawer on phones), Jump to (the palette), help and the account menu. */
+/** The avatar button: in the top bar on phones, at the foot of the rail (with the name and role) on wider screens. */
+function AccountButton({ wide }: { wide?: boolean }) {
+  const { me, open, overlay } = useApp();
+  return (
+    <button type="button" className={wide ? "me-btn" : "avatar-btn"} aria-label="Account menu" aria-haspopup="dialog" aria-expanded={overlay?.kind === "userMenu"} onClick={() => open({ kind: "userMenu" })}>
+      <span className="avatar" aria-hidden="true">{initials(me.name, me.email)}</span>
+      {wide && (
+        <span className="me-t" aria-hidden="true">
+          <b>{me.name || me.email}</b>
+          <small>{me.roleName}</small>
+        </span>
+      )}
+    </button>
+  );
+}
+
+/**
+ * The top bar. Wide screens: rail collapse, where you are (instance, screen) and help; the brand, search and account live in the
+ * rail. Phones: the menu drawer button, the brand, Search (the palette), help and the account menu.
+ */
 export function TopBar({ mini, onMini }: { mini: boolean; onMini(): void }) {
-  const { me, open, close, overlay, instance } = useApp();
+  const { open, close, overlay, instance } = useApp();
+  const { screen } = useRoute();
   const name = instance?.name || "linkwarren";
   useEffect(() => {
-    document.title = name; // R8: the instance name, as in the top bar
+    document.title = name; // R8: the instance name, as in the brand
   }, [name]);
   const phone = useMedia(PHONE);
   return (
     <header className="topbar">
-      {phone && (
-        <button type="button" className="btn ghost icon menu-btn" aria-label="Menu" aria-expanded={overlay?.kind === "menu"} aria-controls="nav-drawer" onClick={() => open({ kind: "menu" })}>
-          <Icon name="menu" />
-        </button>
-      )}
-      <NavLink to="/links" className="brand" aria-label={`${name} home`}>
-        <img src={logoUrl(instance?.logoVersion ?? null)} alt="" />
-        <span aria-hidden="true">{name}</span>
-      </NavLink>
-      {!phone && (
-        <button type="button" className="btn ghost sm icon" aria-label="Collapse the sidebar" aria-pressed={mini} onClick={onMini}>
-          <Icon name="side" />
-        </button>
+      {phone ? (
+        <>
+          <button type="button" className="btn ghost icon menu-btn" aria-label="Menu" aria-expanded={overlay?.kind === "menu"} aria-controls="nav-drawer" onClick={() => open({ kind: "menu" })}>
+            <Icon name="menu" />
+          </button>
+          <Brand name={name} logo={instance?.logoVersion ?? null} />
+        </>
+      ) : (
+        <>
+          <button type="button" className="btn ghost sm icon" aria-label="Collapse the sidebar" aria-pressed={mini} onClick={onMini}>
+            <Icon name="side" />
+          </button>
+          {/* Where you are: the page's own h1 names the screen for screen readers, so this line is visual only. */}
+          <div className="crumbs" aria-hidden="true">
+            <span>{name}</span>
+            <span className="sep">/</span>
+            <b>{SCREEN_TITLES[screen] ?? ""}</b>
+          </div>
+        </>
       )}
       <span className="grow" />
-      <button type="button" className={phone ? "btn ghost icon" : "btn ghost sm"} aria-label={phone ? "Search" : undefined} aria-keyshortcuts="Control+K" onClick={() => open({ kind: "palette" })}>
-        <Icon name="search" />
-        {!phone && <>Search<kbd>Ctrl K</kbd></>}
-      </button>
+      {phone && (
+        <button type="button" className="btn ghost icon" aria-label="Search" aria-keyshortcuts="Control+K" onClick={() => open({ kind: "palette" })}>
+          <Icon name="search" />
+        </button>
+      )}
       <button type="button" className={phone ? "btn ghost icon" : "btn ghost sm icon"} aria-label="Keyboard shortcuts and help" aria-keyshortcuts="?" onClick={() => open({ kind: "shortcuts" })}>
         <Icon name="help" />
       </button>
-      <button type="button" className="avatar-btn" aria-label="Account menu" aria-haspopup="dialog" aria-expanded={overlay?.kind === "userMenu"} onClick={() => open({ kind: "userMenu" })}>
-        <span className="avatar" aria-hidden="true">{initials(me.name, me.email)}</span>
-      </button>
-      {overlay?.kind === "userMenu" && <UserMenu onClose={close} />}
+      {phone && <AccountButton />}
+      {overlay?.kind === "userMenu" && <UserMenu onClose={close} side={!phone} />}
     </header>
   );
 }
+
+const Brand = ({ name, logo }: { name: string; logo: number | null }) => (
+  <NavLink to="/links" className="brand" aria-label={`${name} home`}>
+    <img src={logoUrl(logo)} alt="" />
+    <span aria-hidden="true">{name}</span>
+  </NavLink>
+);
 
 /** The left rail: domain switcher, screens and the version box. On phones the same content lives in the menu drawer. */
 export function Rail() {
@@ -189,12 +222,13 @@ export function Rail() {
     if (!phone && menuOpen) close();
   }, [phone, menuOpen, close]);
   const current = domains.find((d) => d.id === currentDomainId);
+  const name = instance?.name || "linkwarren";
   const admin = canSee(me, "people") || canSee(me, "settings");
   const nav = (
     <nav className="nav" aria-label="Screens">
       <Item screen="links" current={screen} />
       {canSee(me, "qr") && <Item screen="qr" current={screen} />}
-      <Item screen="domains" current={screen} />
+      <Item screen="domains" current={screen} count={domains.length} />
       <Item screen="analytics" current={screen} />
       {/* R9: everyone manages their own keys and agents; with People or Settings it sits in their group, as the owner's does. */}
       {!admin && <Item screen="agents" current={screen} />}
@@ -219,12 +253,10 @@ export function Rail() {
   const ver = (
     <>
       <InstallButton />
+      {!phone && <AccountButton wide />}
       <div className="ver">
         <div>
           Version <b>{__APP_VERSION__}</b>
-        </div>
-        <div>
-          Domains <b>{domains.length}</b>
         </div>
         {instance?.update && (
           <a href={instance.update.url} target="_blank" rel="noopener noreferrer">v{instance.update.latest} available</a>
@@ -249,7 +281,13 @@ export function Rail() {
     ) : null;
   return (
     <aside className="rail" aria-label="Main">
+      <Brand name={name} logo={instance?.logoVersion ?? null} />
       {switcher}
+      <button type="button" className="search" aria-label="Search" aria-keyshortcuts="Control+K" onClick={() => open({ kind: "palette" })}>
+        <Icon name="search" />
+        <span>Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
       {nav}
       {ver}
     </aside>

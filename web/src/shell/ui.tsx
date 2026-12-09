@@ -101,17 +101,23 @@ export function Seg<V extends string | number>({ options, value, onChange, label
 }
 
 /** Page header: title with its count, one muted line, then the toolbar (search, filters, page action). */
-export function ScreenHeader({ title, count, text, action, children }: { title: string; count?: ReactNode; text?: ReactNode; action?: ReactNode; children?: ReactNode }) {
+export function ScreenHeader({ title, count, text, action, figures, children }: { title: string; count?: ReactNode; text?: ReactNode; action?: ReactNode; figures?: ReactNode; children?: ReactNode }) {
   return (
-    // One row: title and count, the toolbar (filters, chips), then the page action on the right; it wraps when narrow.
+    // Title and count with the one-line description under them, the page action on the right; then the open figures, if any,
+    // and the toolbar (filters, chips) on its own row. Everything wraps when narrow.
     <header className="top">
       <div className="t-row">
-        <h1>{title}</h1>
-        {count && <span className="t-count">{count}</span>}
-        {children && <div className="toolbar">{children}</div>}
+        <div className="t-main">
+          <div className="t-title">
+            <h1>{title}</h1>
+            {count && <span className="t-count">{count}</span>}
+          </div>
+          {text && <p className="desc">{text}</p>}
+        </div>
         {action && <div className="t-act">{action}</div>}
       </div>
-      {text && <p className="desc">{text}</p>}
+      {figures}
+      {children && <div className="toolbar">{children}</div>}
     </header>
   );
 }
