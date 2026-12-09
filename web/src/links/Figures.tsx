@@ -4,7 +4,8 @@ import { fmt } from "../analytics/view";
 
 /**
  * The Links page's open figures for the last 7 days, read from the analytics report the Analytics page uses (no new endpoint).
- * Scoped to the current domain when one is picked. A failed or empty read shows nothing rather than zeros that look real.
+ * Scoped to the current domain when one is picked. A failed read, or a report missing its recent clicks, shows nothing rather
+ * than numbers that look complete.
  */
 export function LinkFigures({ domainId }: { domainId: string | null }) {
   const [r, setR] = useState<AnalyticsReport | null>(null);
@@ -15,7 +16,8 @@ export function LinkFigures({ domainId }: { domainId: string | null }) {
     api<AnalyticsReport>("GET", `/api/analytics?${q}`, undefined, ac.signal).then(setR, () => undefined);
     return () => ac.abort();
   }, [domainId]);
-  if (!r) return null;
+  // "unavailable": Analytics Engine could not be read, so recent clicks are missing; partial totals would read as low traffic.
+  if (!r || r.live === "unavailable") return null;
   const { clicks, qr, prevClicks } = r.totals;
   const top = r.links[0];
   const change = prevClicks ? Math.round(((clicks - prevClicks) / prevClicks) * 100) : null;

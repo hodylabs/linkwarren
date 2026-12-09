@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { fakeApi } from "../test/fakeApi";
 import { LinkFigures } from "./Figures";
@@ -24,6 +24,14 @@ describe("LinkFigures", () => {
   it("shows nothing when the report cannot be read", async () => {
     fakeApi({});
     const { container } = render(<LinkFigures domainId={null} />);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(container.textContent).toBe("");
+  });
+
+  it("shows nothing when the recent clicks could not be read", async () => {
+    const api = fakeApi({ "GET /api/analytics": () => ({ body: { ...report({ clicks: 5 }), live: "unavailable" } }) });
+    const { container } = render(<LinkFigures domainId={null} />);
+    await waitFor(() => expect(api.calls.length).toBe(1));
     await new Promise((r) => setTimeout(r, 20));
     expect(container.textContent).toBe("");
   });
