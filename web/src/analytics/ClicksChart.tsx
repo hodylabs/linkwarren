@@ -6,11 +6,11 @@ import { fmt } from "./view";
 
 /** Keys on the focused chart (handled by its onKeyDown) and their text on the shortcuts sheet. */
 export const CHART_KEYS = {
-  arrowleft: "Previous bar of the focused chart",
-  arrowright: "Next bar of the focused chart",
-  home: "First bar",
-  end: "Last bar",
-  escape: "Hide the bar details",
+  arrowleft: "Previous point of the focused chart",
+  arrowright: "Next point of the focused chart",
+  home: "First point",
+  end: "Last point",
+  escape: "Hide the point details",
 } as const;
 
 const EMPTY = "No clicks match these filters. Try a longer range or another domain.";
@@ -22,7 +22,7 @@ type Props = {
 };
 type Active = { i: number; x: number; y: number } | null;
 
-/** Stacked bar chart of clicks per bucket (QR bottom, typed top) with a hover and keyboard tooltip, or the same data as a table. */
+/** Line chart of clicks per bucket (all clicks over a soft fill, QR scans as a second line) with a hover and keyboard tooltip, or the same data as a table. */
 export function ClicksChart({ series, unit, table, onToggle, empty = EMPTY }: Props) {
   const phone = useMedia(PHONE);
   // S13 R8: the 7 day view is hourly too. Its points name the day as well as the hour, and the axis labels the days.
@@ -59,7 +59,7 @@ export function ClicksChart({ series, unit, table, onToggle, empty = EMPTY }: Pr
 
   const title = unit === "hour" ? `Clicks per hour, last ${days ? "7 days" : "24 hours"}` : `Clicks per day, ${rows[0]?.label ?? ""} to ${rows.at(-1)?.label ?? ""}`;
 
-  // Keyboard: put the tip over the top of bar i (viewBox units scaled to the drawn size).
+  // Keyboard: put the tip over point i (viewBox units scaled to the drawn size).
   const atBar = (i: number): Active => {
     const b = g.bars[i]!;
     const s = svgRef.current?.getBoundingClientRect();
@@ -111,7 +111,7 @@ export function ClicksChart({ series, unit, table, onToggle, empty = EMPTY }: Pr
         ref={wrapRef}
         tabIndex={0}
         role="group"
-        aria-label="Clicks chart. Use the arrow keys, Home and End to read each bar."
+        aria-label="Clicks chart. Use the arrow keys, Home and End to read each point."
         onKeyDown={onKey}
         onFocus={(e) => {
           if (e.target === e.currentTarget && !active) setActive(atBar(0));

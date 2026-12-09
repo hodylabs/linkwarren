@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Me } from "../api";
@@ -94,7 +94,7 @@ describe("Rail follows the role", () => {
     boot({ ...base, id: "um", role: "member", ...MEMBER_ROLE });
     expect(items()).toEqual(["LinksG L", "QR codesG Q", "DomainsG D", "AnalyticsG A", "API & agentsG I"]);
     menu();
-    expect(screen.getByText("Member")).toBeTruthy();
+    expect(within(screen.getByRole("dialog", { name: "Account menu" })).getByText("Member")).toBeTruthy();
   });
   it("the owner keeps the Owner group", () => {
     boot(base);
@@ -104,6 +104,6 @@ describe("Rail follows the role", () => {
     boot({ ...base, id: "uh", ...customRole(["settings"], "Site admin") });
     expect(items()).toEqual(["LinksG L", "DomainsG D", "AnalyticsG A", "Manage", "API & agentsG I", "SettingsG S"]);
     menu();
-    expect(screen.getByText("Site admin")).toBeTruthy();
+    expect(within(screen.getByRole("dialog", { name: "Account menu" })).getByText("Site admin")).toBeTruthy();
   });
 });
