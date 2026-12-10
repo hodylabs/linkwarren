@@ -330,6 +330,8 @@ main{grid-row:2;grid-column:2;min-width:0;min-height:0;display:flex;flex-directi
 .body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 .body.solo{grid-template-columns:minmax(0,1fr)}
 .list{overflow:auto;min-width:0;border-top:1px solid var(--line-soft)}
+/* Scroll panes anchor absolute sr-only text (row status, sparkline totals); without it those spans sit at page level and stretch the page below the shell. */
+main,.rail,.list,.detail,.an{position:relative}
 .body:not(.solo)>.list{border-right:1px solid var(--line)}
 .detail{background:var(--chrome);overflow:auto;min-height:0}
 @media (prefers-reduced-motion:no-preference){
