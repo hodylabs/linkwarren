@@ -19,12 +19,11 @@ Use your own names and hosts wherever this page says `example.com`.
 
 ## 1. Get the code
 
-Clone the repository and check out the newest release tag (listed on the [releases page](https://github.com/hodylabs/linkwarren/releases)):
+Clone the repository and check out the newest release. The first command picks the newest release tag for you (a plain `vX.Y.Z`, never a pre-release), so you deploy a tested release rather than whatever is on `main` that day. Its notes are on the [releases page](https://github.com/hodylabs/linkwarren/releases):
 
 ```sh
-git clone https://github.com/hodylabs/linkwarren
-cd linkwarren
-git checkout v0.10.0   # use the newest tag
+git clone https://github.com/hodylabs/linkwarren && cd linkwarren && \
+  git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)"
 npm ci
 ```
 

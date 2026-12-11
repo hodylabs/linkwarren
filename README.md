@@ -23,8 +23,10 @@ linkwarren is a self-hosted link shortener for people with more than one domain.
 - **QR codes.** Every link has one, and scans are counted apart from typed visits. Give a link a labelled code per print (flyer, poster, business card) and each is counted on its own. A QR code generator makes codes for Wi-Fi, web addresses, text, email, phone, SMS and short links, with your colors.
 - **Safe moves and bulk edit.** Move links between domains and the old address keeps forwarding, so printed codes never break. Delete, schedule, move or protect up to 50 links at once. Deleted slugs stay locked.
 - **Analytics.** Clicks over time, QR scans, countries, referrers, devices, operating systems, browsers, languages, cities, UTM campaigns and the busiest hours, with a page per link. Click any row to filter the whole page, watch the last 50 clicks come in, and keep the breakdowns past three months. Bots and link previews are left out.
+- **Front pages and HTTPS.** A domain's bare address can go to another site or to one of its own links (a contact card at `example.com`, for example). Plain HTTP is upgraded to HTTPS before anything is served.
 - **Alerts and share pages.** Opt-in emails when a link goes quiet or spikes, a weekly summary, and a read-only, revocable page of click totals to share with a client.
 - **People and roles.** Invites, custom roles, per-person domain access, sign-in with email links, passkeys, Google, GitHub or single sign-on (OIDC), with SSO enforceable per email domain (or Cloudflare Access), and a 3-year audit log.
+- **An installable app.** Install the dashboard on a phone or computer and it opens in its own window, no app store needed. Every screen also works with a keyboard.
 - **API and MCP.** A REST API with personal keys, and an MCP server so Claude, ChatGPT and other agents act with your permissions and no more.
 - **Import and export.** Bring links in from CSV or JSON in the setup wizard, and take a full JSON export at any time.
 - **Yours to run.** Your account, your data, your bill. Updates are tagged releases you deploy when you choose; the dashboard tells you when one is out.
@@ -34,7 +36,8 @@ linkwarren is a self-hosted link shortener for people with more than one domain.
 You need a Cloudflare account with a domain on it, a [Resend](https://resend.com) account for sign-in emails, and Node.js 23.6 or newer. Between the commands below you create one D1 database and two KV namespaces, fill in `wrangler.instance.jsonc` (the ids, your hosts and `EMAIL_FROM`), turn on Analytics Engine (or remove its line), and set the `OWNER_EMAIL` and `RESEND_API_KEY` secrets. [docs/getting-started.md](docs/getting-started.md) walks through every step.
 
 ```sh
-git clone https://github.com/hodylabs/linkwarren && cd linkwarren && git checkout v0.10.0
+git clone https://github.com/hodylabs/linkwarren && cd linkwarren && \
+  git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)"   # the newest release
 npm ci
 cp wrangler.instance.example.jsonc wrangler.instance.jsonc
 npx wrangler d1 migrations apply linkwarren --remote -c wrangler.instance.jsonc
