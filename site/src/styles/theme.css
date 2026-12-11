@@ -1,59 +1,85 @@
-/* Starlight in the app's tokens (web/src/styles.css): graphite, warm paper, signal orange, Unbounded, IBM Plex Sans and Mono.
-   Dark is Starlight's default (:root); light is [data-theme="light"]. Link text uses a deeper orange in light mode for contrast. */
+/* Starlight in the dashboard's tokens (web/src/styles.css, the v0.10 redesign): Host Grotesk and DM Mono, the orange
+   accent on NetBird's gray ramp, 12 px panels and round pill controls. Dark is Starlight's default (:root); light is
+   [data-theme="light"]. Links in light mode use the deeper orange text tone for contrast. */
 :root {
-  --sl-font: "IBM Plex Sans", system-ui, sans-serif;
-  --sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --lw-display: "Unbounded", sans-serif;
+  --sl-font: "Host Grotesk", system-ui, sans-serif;
+  --sl-font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #e6e8ec;
-  --sl-color-gray-2: #c9ced6;
-  --sl-color-gray-3: #9aa0a8;
-  --sl-color-gray-4: #7d8591;
-  --sl-color-gray-5: #30363f;
-  --sl-color-gray-6: #1c2026;
-  --sl-color-black: #15181d;
+  --sl-color-white: #f4f6f7;
+  --sl-color-gray-1: #e1e5e8;
+  --sl-color-gray-2: #cbd2d6;
+  --sl-color-gray-3: #a3adb5;
+  --sl-color-gray-4: #909ba5;
+  --sl-color-gray-5: #2b2f33;
+  --sl-color-gray-6: #1e2023;
+  --sl-color-black: #181a1d;
+  --sl-color-bg-nav: #16181b;
+  --sl-color-bg-sidebar: #16181b;
+  --sl-color-hairline-light: #2b2f33;
+  --sl-color-hairline: #24272b;
 
-  --sl-color-accent-low: #3d2410;
+  --sl-color-accent-low: #3a2614;
   --sl-color-accent: #fd8d27;
-  --sl-color-accent-high: #ffc48f;
+  --sl-color-accent-high: #fda45a;
 }
 
 :root[data-theme="light"] {
-  --sl-color-white: #15181d;
-  --sl-color-gray-1: #1b1e23;
-  --sl-color-gray-2: #2a2f37;
-  --sl-color-gray-3: #4f555e;
-  --sl-color-gray-4: #646b75;
-  --sl-color-gray-5: #d3d5cf;
-  --sl-color-gray-6: #e4e5e0;
-  --sl-color-gray-7: #eeefeb;
-  --sl-color-black: #f6f6f3;
+  --sl-color-white: #1a1a1a;
+  --sl-color-gray-1: #2a2d31;
+  --sl-color-gray-2: #3a3d42;
+  --sl-color-gray-3: #5c636b;
+  --sl-color-gray-4: #62686f;
+  --sl-color-gray-5: #e2e2e2;
+  --sl-color-gray-6: #f5f5f6;
+  --sl-color-gray-7: #f7f7f8;
+  --sl-color-black: #fcfcfc;
+  --sl-color-bg-nav: #f7f7f8;
+  --sl-color-bg-sidebar: #f7f7f8;
+  --sl-color-hairline-light: #e2e2e2;
+  --sl-color-hairline: #ededed;
 
-  --sl-color-accent-low: #fff3e6;
-  --sl-color-accent: #a84b10;
-  --sl-color-accent-high: #6b2e07;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #f6f6f3;
+  --sl-color-accent-low: #fdebda;
+  --sl-color-accent: #b4480f;
+  --sl-color-accent-high: #7a300a;
 }
 
-/* Titles in the display face, like the app and the landing page. */
+body { letter-spacing: 0.003em; -webkit-font-smoothing: antialiased; }
+
+/* Headings: the same face as the text, a step heavier and tighter, like the dashboard's page titles. */
 .site-title,
-.sl-markdown-content :is(h2, h3),
+.sl-markdown-content :is(h2, h3, h4),
 h1#_top {
-  font-family: var(--lw-display);
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--sl-font);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
-.site-title { font-size: 1.15rem; color: var(--sl-color-white); }
-.site-title img { height: 1.75rem; width: auto; }
-/* Unbounded is wide: keep it at the landing page's section sizes. */
-h1#_top { letter-spacing: -0.025em; font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
-.sl-markdown-content h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+.site-title { font-size: 1.1rem; color: var(--sl-color-white); gap: 0.55rem; }
+.site-title img { height: 1.6rem; width: auto; }
+h1#_top { letter-spacing: -0.03em; font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
+.sl-markdown-content h2 { font-size: clamp(1.35rem, 2.2vw, 1.6rem); }
 .sl-markdown-content h3 { font-size: 1.15rem; }
 
 :focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
 
+/* Code, tables and asides as quiet 12 px panels. */
+.sl-markdown-content :is(pre, .expressive-code .frame) { border-radius: 12px; }
+.sl-markdown-content :not(pre) > code { border-radius: 6px; padding: 0.1em 0.35em; }
+.sl-markdown-content .starlight-aside { border-radius: 12px; }
+
 /* Tables are frequent in these docs: keep them compact and readable. */
 .sl-markdown-content table { font-size: 0.9375rem; }
 .sl-markdown-content :is(th, td) { vertical-align: top; }
+.sl-markdown-content th { font-weight: 600; }
+
+/* Round pill controls, like the dashboard. */
+:is(.sl-link-button, starlight-theme-select select) { border-radius: 999px; }
+.pagination-links a { border-radius: 12px; }
+
+/* The current page in the sidebar: the dashboard's quiet selection (orange wash, orange text), not a filled block. */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:is(:hover, :focus) {
+  background: rgba(253, 141, 39, 0.12);
+  color: var(--sl-color-accent-high);
+  font-weight: 600;
+  border-radius: 8px;
+}

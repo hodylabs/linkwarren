@@ -4,8 +4,8 @@ name: Pages
 on:
   push:
     branches: [main]
-    # The landing page also reads the version from package.json and the logo from design/logo.
-    paths: ["site/**", "docs/**", "package.json", "design/logo/**", ".github/workflows/pages.yml"]
+    # The landing page also reads the version from package.json, the logo from design/logo and the fonts from web/src/fonts.
+    paths: ["site/**", "docs/**", "package.json", "design/logo/**", "web/src/fonts/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:

@@ -27,13 +27,15 @@ Run these from your clone of the repository, with your `wrangler.instance.jsonc`
 
 Open the release on the [releases page](https://github.com/hodylabs/linkwarren/releases). The notes say what changed, whether there are new migrations, and anything to do before or after the deploy (for example a new binding or variable). Releases that need extra steps also have a section in [deploy.md](deploy.md).
 
-### 2. Fetch the tag
+### 2. Check out the newest release
 
 ```sh
 git fetch --tags
-git checkout v0.9.0   # the release you are moving to
+git checkout "$(git tag --sort=-v:refname | head -n 1)"
 npm ci
 ```
+
+The second line picks the newest release tag. To move to a particular release instead, check out its tag, for example `git checkout v0.10.0`.
 
 Your `wrangler.instance.jsonc` is gitignored, so checking out a tag never touches it. Compare it with the new `wrangler.instance.example.jsonc` for new settings:
 

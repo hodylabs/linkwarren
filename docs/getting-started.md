@@ -19,12 +19,12 @@ Use your own names and hosts wherever this page says `example.com`.
 
 ## 1. Get the code
 
-Clone the repository and check out the newest release tag (listed on the [releases page](https://github.com/hodylabs/linkwarren/releases)):
+Clone the repository and check out the newest release. The third line picks the newest release tag for you, so you deploy a tested release rather than whatever is on `main` that day:
 
 ```sh
 git clone https://github.com/hodylabs/linkwarren
 cd linkwarren
-git checkout v0.10.0   # use the newest tag
+git checkout "$(git tag --sort=-v:refname | head -n 1)"
 npm ci
 ```
 

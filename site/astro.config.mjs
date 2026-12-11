@@ -22,12 +22,7 @@ export default defineConfig({
       // Page paths start with ../docs (relative to site/), so the base includes site/ to resolve back to the repo root.
       editLink: { baseUrl: "https://github.com/hodylabs/linkwarren/edit/main/site/" },
       customCss: [
-        "@fontsource/unbounded/500.css",
-        "@fontsource/ibm-plex-sans/400.css",
-        "@fontsource/ibm-plex-sans/500.css",
-        "@fontsource/ibm-plex-sans/600.css",
-        "@fontsource/ibm-plex-mono/400.css",
-        "@fontsource/ibm-plex-mono/500.css",
+        "./src/styles/fonts.css",
         "./src/styles/theme.css",
       ],
       // The docs live outside src/content/docs, so Starlight's Markdown transforms must be told about them.

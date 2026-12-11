@@ -14,7 +14,7 @@ Open **Analytics** in the sidebar (`G A`).
 
 - **Range**: 24 hours, 7, 30 or 90 days, or custom dates (up to 366 days, ending today at the latest). The 24-hour and 7-day views are hourly and need live clicks from Analytics Engine (without `AE_READ_TOKEN` the 7-day view stays daily, from D1); the others are daily.
 - **Filters**: one or more domains, and a link search that matches the short address (`go.example.com/spring`). A search covers at most 500 matching links, and the screen says when it was cut.
-- **Chart**: clicks over time, split into QR scans and visits that were typed or clicked. It works with the keyboard (arrow keys, Home and End read each bar) and switches to a table.
+- **Chart**: clicks over time as lines, one for all clicks and one for QR scans. It works with the keyboard (arrow keys, Home and End read each point) and switches to a table.
 - **Totals**: clicks, QR scans, typed or clicked, the change on the period before, and unique visitors when `VISITOR_SALT` is set.
 - **Breakdowns**: top links, countries, referrers ("Direct, typed or saved" when there is none) and devices (mobile, tablet, desktop).
 - **Detail**: operating systems, browsers, languages, cities and regions, QR prints (see below), UTM sources, mediums and campaigns, and **When people click**, a weekday by hour table in your browser's time zone that names the busiest hour.
