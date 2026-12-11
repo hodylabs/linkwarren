@@ -31,11 +31,11 @@ Open the release on the [releases page](https://github.com/hodylabs/linkwarren/r
 
 ```sh
 git fetch --tags
-git checkout "$(git tag --sort=-v:refname | head -n 1)"
+git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)"
 npm ci
 ```
 
-The second line picks the newest release tag. To move to a particular release instead, check out its tag, for example `git checkout v0.10.0`.
+The second line picks the newest release tag (a plain `vX.Y.Z`, never a pre-release). Run `git describe --tags` to see which one you are on, and read that release's notes in step 1. To move to a particular release instead, check out its tag, for example `git checkout v0.10.0`.
 
 Your `wrangler.instance.jsonc` is gitignored, so checking out a tag never touches it. Compare it with the new `wrangler.instance.example.jsonc` for new settings:
 
